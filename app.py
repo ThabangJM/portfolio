@@ -28,22 +28,11 @@ def contact():
 
 @app.route("/download-cv")
 def download_cv():
-    from playwright.sync_api import sync_playwright
+    from weasyprint import HTML
     cv_path = os.path.join(app.root_path, "static", "cv.html")
     with open(cv_path, "r", encoding="utf-8") as f:
         html_content = f.read()
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page()
-        page.emulate_media(media="print")
-        page.set_content(html_content, wait_until="networkidle")
-        pdf_bytes = page.pdf(
-            format="A4",
-            print_background=True,
-            prefer_css_page_size=True,
-            margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
-        )
-        browser.close()
+    pdf_bytes = HTML(string=html_content).write_pdf()
     return send_file(
         io.BytesIO(pdf_bytes),
         mimetype="application/pdf",
