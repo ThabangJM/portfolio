@@ -30,12 +30,13 @@ def contact():
 def download_cv():
     from playwright.sync_api import sync_playwright
     cv_path = os.path.join(app.root_path, "static", "cv.html")
-    file_url = "file:///" + cv_path.replace("\\", "/")
+    with open(cv_path, "r", encoding="utf-8") as f:
+        html_content = f.read()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
         page.emulate_media(media="print")
-        page.goto(file_url, wait_until="networkidle")
+        page.set_content(html_content, wait_until="networkidle")
         pdf_bytes = page.pdf(
             format="A4",
             print_background=True,
