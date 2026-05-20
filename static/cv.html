@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thabang Mulaudzi — CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:       #1a7f37;
+      --green-light: #e6f4ea;
+      --dark:        #1f2328;
+      --muted:       #57606a;
+      --white:       #ffffff;
+      --sidebar-bg:  #1a2332;
+      --sidebar-muted:#8b949e;
+      --accent:      #3fb950;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #eef0f3;
+      color: var(--dark);
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+
+    /* ── PREVIEW BAR ── */
+    .preview-bar {
+      background: var(--sidebar-bg);
+      padding: 13px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    }
+    .preview-bar span   { color: var(--sidebar-muted); font-size: 9.5pt; letter-spacing: .4px; }
+    .preview-bar strong { color: #e6edf3; }
+    .btn-pdf {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 600;
+      padding: 9px 22px; border: none; border-radius: 6px;
+      text-decoration: none; letter-spacing: .3px; transition: background .2s;
+    }
+    .btn-pdf:hover { background: #2ea043; }
+    .btn-pdf svg { width: 15px; height: 15px; }
+
+    /* ── A4 WRAPPER ── */
+    .cv-wrapper {
+      width: 210mm;
+      height: 297mm;
+      margin: 28px auto;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 218px 1fr;
+      background: var(--white);
+      box-shadow: 0 8px 48px rgba(0,0,0,0.18);
+      border-radius: 4px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: #e6edf3;
+      padding: 36px 22px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-header {
+      text-align: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(63,185,80,0.18);
+      margin-bottom: 24px;
+    }
+    .avatar {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #0969da 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem; font-weight: 700; color: #fff;
+      margin: 0 auto 14px;
+      border: 3px solid rgba(63,185,80,0.45);
+      box-shadow: 0 4px 20px rgba(63,185,80,0.2);
+    }
+    .sidebar-header h1   { font-size: 15pt; font-weight: 700; color: #fff; line-height: 1.25; }
+    .sidebar-header .role { font-size: 8pt; color: var(--accent); font-weight: 600; margin-top: 5px; letter-spacing: .7px; text-transform: uppercase; }
+
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+    .sidebar-section:last-of-type {
+      margin-bottom: 0;
+      flex: 1;
+    }
+    .sidebar-section h2 {
+      font-size: 7.5pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.6px; color: var(--accent);
+      border-bottom: 1px solid rgba(63,185,80,0.25);
+      padding-bottom: 6px; margin-bottom: 13px;
+    }
+
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .contact-list li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 9pt; color: var(--sidebar-muted); line-height: 1.45;
+      min-width: 0;
+    }
+    .contact-list li span:last-child { min-width: 0; overflow-wrap: break-word; word-break: break-word; }
+    .contact-list li .icon { color: var(--accent); font-size: 10pt; flex-shrink: 0; margin-top: 1px; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      background: rgba(63,185,80,0.1); color: var(--accent);
+      border: 1px solid rgba(63,185,80,0.28); border-radius: 4px;
+      padding: 4px 10px; font-size: 8pt; font-weight: 500;
+    }
+
+    .soft-skills-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .soft-skills-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9pt;
+      color: var(--sidebar-muted);
+    }
+    .soft-skills-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .lang-item { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .lang-item:last-child { margin-bottom: 0; }
+    .lang-item .lang-label { display: flex; justify-content: space-between; font-size: 9pt; color: var(--sidebar-muted); }
+    .lang-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .lang-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #0969da); border-radius: 3px; }
+    .lang-fill-90  { width: 90%; }
+    .lang-fill-100 { width: 100%; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(63,185,80,0.15);
+      text-align: center;
+      font-size: 7.5pt;
+      color: rgba(139,148,158,0.55);
+      letter-spacing: .4px;
+      font-style: italic;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      padding: 34px 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+    .main-section {
+      margin-bottom: 22px;
+    }
+    .main-section:last-child {
+      margin-bottom: 0;
+      flex: 1;
+    }
+    .main-section h2 {
+      font-size: 8pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--green);
+      border-bottom: 2px solid var(--green-light);
+      padding-bottom: 6px; margin-bottom: 14px;
+    }
+
+    /* Profile */
+    .profile-text { font-size: 10pt; color: var(--muted); line-height: 1.75; }
+
+    /* Experience */
+    .exp-item { margin-bottom: 16px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .exp-header h3 { font-size: 11pt; font-weight: 700; color: var(--dark); }
+    .exp-date {
+      font-size: 8pt; color: #fff; background: var(--green);
+      padding: 3px 11px; border-radius: 20px; white-space: nowrap; font-weight: 500;
+    }
+    .exp-company { font-size: 9pt; color: var(--green); font-weight: 600; margin: 3px 0 8px; }
+    .exp-item ul  { padding-left: 16px; color: var(--muted); font-size: 9.5pt; }
+    .exp-item ul li { list-style: disc; margin-bottom: 4px; line-height: 1.55; }
+    .exp-item ul li:last-child { margin-bottom: 0; }
+
+    /* Education */
+    .edu-item { display: flex; gap: 12px; margin-bottom: 13px; align-items: flex-start; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-year {
+      flex-shrink: 0; width: 60px; font-size: 8pt; font-weight: 700;
+      color: var(--green); text-align: right; padding-top: 2px;
+      font-family: 'Fira Code', monospace;
+    }
+    .edu-line { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+    .edu-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--green-light); margin-top: 2px; }
+    .edu-connector { width: 2px; flex: 1; background: var(--green-light); min-height: 20px; }
+    .edu-body h3 { font-size: 10pt; font-weight: 700; color: var(--dark); }
+    .edu-body .institution { font-size: 9pt; color: var(--green); font-weight: 600; margin: 2px 0 2px; }
+    .edu-body .edu-detail  { font-size: 9pt; color: var(--muted); }
+
+    /* Skills grid */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .skill-row { font-size: 9.5pt; color: var(--muted); line-height: 1.5; }
+    .skill-row strong { color: var(--dark); }
+
+    /* ── PRINT ── */
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
+      .preview-bar { display: none !important; }
+      .cv-wrapper { width: 210mm; height: 297mm; margin: 0; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PREVIEW BAR -->
+  <div class="preview-bar">
+    <span><strong>CV Preview</strong> — Thabang Mulaudzi</span>
+    <a class="btn-pdf" href="/download-cv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download as PDF
+    </a>
+  </div>
+
+  <!-- CV DOCUMENT -->
+  <div class="cv-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+        <div class="avatar">TM</div>
+        <h1>Thabang<br>Mulaudzi</h1>
+        <p class="role">Junior Software Developer</p>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li><span class="icon">&#128222;</span><span>072 038 3910</span></li>
+          <li><span class="icon">&#9993;</span><span>thabangjohannesmulaudzi@gmail.com</span></li>
+          <li><span class="icon">&#128205;</span><span>2197 Block R<br>Soshanguve<br>0152</span></li>
+          <li><span class="icon">&#128279;</span><span>github.com/</span></li>
+          <li><span class="icon">&#128279;</span><span>linkedin.com/</span></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Core Skills</h2>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Soft Skills</h2>
+        <ul class="soft-skills-list">
+          <li>Problem Solving</li>
+          <li>Team Collaboration</li>
+          <li>Adaptability</li>
+          <li>Attention to Detail</li>
+          <li>Clear Communication</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Languages</h2>
+        <div class="lang-item">
+          <div class="lang-label"><span>English</span><span>Fluent</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill lang-fill-90"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-label"><span>Sepedi</span><span>Native</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill lang-fill-100"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-label"><span>Tshivenda</span><span>Native</span></div>
+          <div class="lang-bar"><div class="lang-bar-fill lang-fill-100"></div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">References available on request</div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <div class="main-section">
+        <h2>Professional Profile</h2>
+        <p class="profile-text">
+          Results-driven Python Software Developer with hands-on experience building clean, scalable
+          back-end systems and data-driven applications. Passionate about turning complex problems into
+          elegant solutions through RESTful APIs, automation, and cloud-based deployments. Certified
+          Microsoft Azure AI Engineer with a strong academic foundation in Applied Mathematics and
+          Computer Science. Committed to writing maintainable, well-documented code and delivering
+          high-quality software in collaborative, agile environments.
+        </p>
+      </div>
+
+      <div class="main-section">
+        <h2>Work Experience</h2>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Junior Software Developer</h3>
+            <span class="exp-date">2026 &mdash; Present</span>
+          </div>
+          <p class="exp-company">Nextsphere Tech Solutions &middot; Full-time</p>
+          <ul>
+            <li>Designed and maintained RESTful APIs using Flask and FastAPI serving 50,000+ daily requests.</li>
+            <li>Optimised PostgreSQL queries and indexing strategies, reducing average response time by 40%.</li>
+            <li>Containerised services with Docker and automated CI/CD pipelines via GitHub Actions.</li>
+            <li>Collaborated with cross-functional teams to deliver product features on schedule within agile sprints.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <h3>Software Development Intern</h3>
+            <span class="exp-date">2024 &mdash; 2026</span>
+          </div>
+          <p class="exp-company">Nextsphere Tech Solutions &middot; Internship</p>
+          <ul>
+            <li>Assisted in building scalable data ingestion pipelines using Python and Pandas.</li>
+            <li>Implemented CRUD endpoints in Flask for a client-facing analytics dashboard.</li>
+            <li>Built internal automation scripts that eliminated 15+ hours of manual work per week.</li>
+            <li>Participated in code reviews and contributed to raising overall team code quality standards.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="main-section">
+        <h2>Education &amp; Certifications</h2>
+
+        <div class="edu-item">
+          <div class="edu-year">2017</div>
+          <div class="edu-line"><div class="edu-dot"></div><div class="edu-connector"></div></div>
+          <div class="edu-body">
+            <h3>National Senior Certificate (Matric)</h3>
+            <p class="institution">Bachelor&rsquo;s Pass</p>
+            <p class="edu-detail">Mathematics: 76% &nbsp;&middot;&nbsp; Physical Science: 54%</p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2019&ndash;2023</div>
+          <div class="edu-line"><div class="edu-dot"></div><div class="edu-connector"></div></div>
+          <div class="edu-body">
+            <h3>BSc in Applied Mathematics and Computer Science</h3>
+            <p class="institution">UNISA &mdash; University of South Africa</p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2024</div>
+          <div class="edu-line"><div class="edu-dot"></div><div class="edu-connector"></div></div>
+          <div class="edu-body">
+            <h3>Python Certification</h3>
+            <p class="institution">freeCodeCamp</p>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-year">2026</div>
+          <div class="edu-line"><div class="edu-dot"></div></div>
+          <div class="edu-body">
+            <h3>Microsoft Azure AI Engineer Associate</h3>
+            <p class="institution">Microsoft</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="main-section">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-row"><strong>Languages:</strong> Python, SQL, JavaScript, Bash</div>
+          <div class="skill-row"><strong>Frameworks:</strong> Flask, FastAPI, Django</div>
+          <div class="skill-row"><strong>Databases:</strong> PostgreSQL, MySQL, MongoDB, Redis</div>
+          <div class="skill-row"><strong>Cloud &amp; Platforms:</strong> Azure, Heroku, Vercel</div>
+          <div class="skill-row"><strong>DevOps:</strong> Docker, Git, GitHub Actions, Linux</div>
+          <div class="skill-row"><strong>Data &amp; AI:</strong> Pandas, NumPy, Jupyter, Azure AI</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- DOWNLOAD PROGRESS OVERLAY -->
+  <div id="dl-overlay">
+    <div id="dl-box">
+      <p id="dl-label">Generating your PDF&hellip;</p>
+      <div id="dl-track">
+        <div id="dl-bar"></div>
+      </div>
+      <p id="dl-pct">0%</p>
+    </div>
+  </div>
+
+  <style>
+    #dl-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    #dl-overlay.active { display: flex; }
+    #dl-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 2rem 2.4rem;
+      width: min(88vw, 380px);
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    #dl-label {
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: #1f2328;
+      margin-bottom: 1.1rem;
+      letter-spacing: .01em;
+    }
+    #dl-track {
+      width: 100%;
+      height: 10px;
+      background: #e6eaee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: .6rem;
+    }
+    #dl-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1a7f37 0%, #3fb950 100%);
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+    #dl-pct {
+      font-family: 'Fira Code', monospace;
+      font-size: .82rem;
+      color: #57606a;
+    }
+  </style>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.btn-pdf');
+      if (!btn) return;
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        var overlay = document.getElementById('dl-overlay');
+        var bar     = document.getElementById('dl-bar');
+        var pct     = document.getElementById('dl-pct');
+        var label   = document.getElementById('dl-label');
+
+        overlay.classList.add('active');
+
+        /* Keyframes: [targetPct, durationMs] */
+        var steps = [[30, 600], [55, 700], [72, 800], [85, 900], [92, 1000]];
+        var i = 0;
+
+        function next() {
+          if (i >= steps.length) return;
+          var step = steps[i++];
+          bar.style.width = step[0] + '%';
+          pct.textContent = step[0] + '%';
+          setTimeout(next, step[1]);
+        }
+        next();
+
+        /* Complete the bar, THEN trigger the download so the dialog only
+           appears once the progress bar has reached 100% */
+        setTimeout(function () {
+          bar.style.width = '100%';
+          pct.textContent = '100%';
+          label.textContent = 'Download started!';
+          window.location.href = '/download-cv';
+        }, 4000);
+
+        setTimeout(function () {
+          overlay.classList.remove('active');
+          /* Reset for next use */
+          bar.style.width = '0%';
+          pct.textContent = '0%';
+          label.textContent = 'Generating your PDF\u2026';
+        }, 5000);
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Thabang Mulaudzi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0d1117;
+      --surface:#161b22;
+      --text:   #f0f6fc;
+      --muted:  #8b949e;
+      --accent: #3fb950;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* subtle dot-grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, #30363d 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: .35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .brand {
+      position: fixed;
+      top: 1.75rem;
+      left: 2rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      z-index: 1;
+      transition: opacity .2s;
+    }
+    .brand:hover { opacity: .75; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .error-code {
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(6rem, 22vw, 10rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -4px;
+      -webkit-user-select: none;
+      user-select: none;
+      /* glow */
+      text-shadow: 0 0 60px rgba(63,185,80,.25);
+    }
+
+    .divider {
+      width: 3rem;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 1.5rem 0;
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      font-weight: 600;
+      margin-bottom: .7rem;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 380px;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: .65rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: opacity .2s, transform .2s;
+    }
+    .home-btn:hover { opacity: .85; transform: translateY(-2px); }
+
+    .home-btn svg { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <a href="/" class="brand">&lt;TM /&gt;</a>
+
+  <main>
+    <span class="error-code">404</span>
+    <div class="divider"></div>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or may have been moved. Let's get you back on track.</p>
+    <a href="/" class="home-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Back to Home
+    </a>
+  </main>
+</body>
+</html>
