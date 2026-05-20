@@ -231,18 +231,18 @@
   <!-- PREVIEW BAR -->
   <div class="preview-bar">
     <span><strong>CV Preview</strong> — Thabang Mulaudzi</span>
-    <a class="btn-pdf" href="/download-cv">
+    <button id="download-cv-btn" class="btn-pdf" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
         <line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
       Download as PDF
-    </a>
+    </button>
   </div>
 
   <!-- CV DOCUMENT -->
-  <div class="cv-wrapper">
+  <div id="cv-content" class="cv-wrapper">
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
@@ -480,53 +480,9 @@
     }
   </style>
 
-  <script>
-    (function () {
-      var btn = document.querySelector('.btn-pdf');
-      if (!btn) return;
-
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-
-        var overlay = document.getElementById('dl-overlay');
-        var bar     = document.getElementById('dl-bar');
-        var pct     = document.getElementById('dl-pct');
-        var label   = document.getElementById('dl-label');
-
-        overlay.classList.add('active');
-
-        /* Keyframes: [targetPct, durationMs] */
-        var steps = [[30, 600], [55, 700], [72, 800], [85, 900], [92, 1000]];
-        var i = 0;
-
-        function next() {
-          if (i >= steps.length) return;
-          var step = steps[i++];
-          bar.style.width = step[0] + '%';
-          pct.textContent = step[0] + '%';
-          setTimeout(next, step[1]);
-        }
-        next();
-
-        /* Complete the bar, THEN trigger the download so the dialog only
-           appears once the progress bar has reached 100% */
-        setTimeout(function () {
-          bar.style.width = '100%';
-          pct.textContent = '100%';
-          label.textContent = 'Download started!';
-          window.location.href = '/download-cv';
-        }, 4000);
-
-        setTimeout(function () {
-          overlay.classList.remove('active');
-          /* Reset for next use */
-          bar.style.width = '0%';
-          pct.textContent = '0%';
-          label.textContent = 'Generating your PDF\u2026';
-        }, 5000);
-      });
-    })();
-  </script>
+  <!-- html2pdf.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/static/js/cv-download.js"></script>
 
 </body>
 </html>
